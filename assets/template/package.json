@@ -1,0 +1,22 @@
+{
+  "name": "doc-reel",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts YTDoc out/final.mp4 --props=plan.json --codec=h264 --crf=18",
+    "still": "remotion still src/index.ts YTDoc out/frame.png --props=plan.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

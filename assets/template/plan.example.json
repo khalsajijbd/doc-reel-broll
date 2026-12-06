@@ -1,0 +1,46 @@
+{
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 30,
+  "aroll": "aroll.mp4",
+  "captions": [
+    {"text": "Ek script likhi aur", "start": 0.0},
+    {"text": "Claude ko paste kar di", "start": 1.6},
+    {"text": "Har scene ban gaya", "start": 8.0},
+    {"text": "Phir voiceover aaya", "start": 12.0},
+    {"text": "Aur video ready", "start": 16.0},
+    {"text": "Chahiye? Comment karo", "start": 24.0, "pos": "mid"},
+    {"text": "Comment \"REEL\"", "start": 27.0}
+  ],
+  "scenes": [
+    {"type": "broll", "start": 3.0, "end": 7.0, "src": "broll/01.mp4", "layout": "card-top"},
+    {
+      "type": "claude",
+      "start": 7.0,
+      "end": 12.0,
+      "steps": [
+        {"kind": "script", "at": 7.0, "text": "Hook: Aapki script ek AI ke paas jaati hai.\nScene 1: ek khaali kamra, meez par diary.\nScene 2: haath se likhi hui lines.\nScene 3: screen par chalta cursor."}
+      ]
+    },
+    {
+      "type": "claude",
+      "start": 12.0,
+      "end": 24.0,
+      "steps": [
+        {
+          "kind": "grid",
+          "at": 12.0,
+          "scenes": [
+            {"src": "broll/01.png", "label": "Scene 1"},
+            {"src": "broll/02.png", "label": "Scene 2"},
+            {"src": "broll/03.png", "label": "Scene 3"}
+          ]
+        },
+        {"kind": "voiceover", "at": 16.0, "label": "Voiceover ready", "text": "Hindi · 24 sec"},
+        {"kind": "video", "at": 20.0, "label": "Your video is ready"}
+      ]
+    },
+    {"type": "cta", "start": 25.0, "end": 30.0, "keyword": "REEL"}
+  ]
+}
