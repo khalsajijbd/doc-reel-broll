@@ -69,7 +69,8 @@ scenes.forEach((s, i) => {
     if ((s.steps ?? []).length > 4) warn(`${tag}: ${s.steps.length} steps; more than ~3-4 will not fit one screen`);
   }
   if (s.type === "cta") {
-    if (!s.keyword) err(`${tag}: keyword missing`);
+    if (s.text) { /* custom chip text (e.g. a URL): the speaker need not say it */ }
+    else if (!s.keyword) err(`${tag}: keyword or text missing`);
     else if (!caps.some((c) => c.text.toUpperCase().includes(String(s.keyword).toUpperCase())))
       warn(`${tag}: no caption mentions "${s.keyword}"; the CTA needs a matching caption`);
   }

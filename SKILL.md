@@ -91,7 +91,7 @@ Start from `assets/template/plan.example.json`. Scene types:
 |---|---|---|
 | `broll` | `start,end,src,layout,clipSeconds` | `src` is an image or video in `public/` |
 | `claude` | `start,end,steps[]` | Claude-app mockup. Steps stack top-to-bottom |
-| `cta` | `start,end,keyword` | white chip: Comment “KEYWORD” |
+| `cta` | `start,end,keyword` or `text` | white chip: Comment “KEYWORD”, or custom `text` (e.g. a URL) when the speaker names no keyword |
 
 Claude steps: `script` (`text`: the REAL script), `grid` (`scenes:[{src,label}]`, `cols`, `aspect`), `voiceover` (`label`,`text`; waveform fills until the next step), `video` (`label`, optional `src` preview). `at` is absolute seconds on the A-roll timeline.
 

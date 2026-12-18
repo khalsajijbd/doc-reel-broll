@@ -63,7 +63,7 @@ export type BrollScene = {
   clipSeconds?: number; // length of the source clip; loops if the scene is longer
 };
 export type ClaudeScene = {type: "claude"; start: number; end: number; steps: Step[]};
-export type CtaScene = {type: "cta"; start: number; end: number; keyword: string};
+export type CtaScene = {type: "cta"; start: number; end: number; keyword?: string; text?: string}; // text replaces the Comment chip
 export type Scene = BrollScene | ClaudeScene | CtaScene;
 
 export type Plan = {
@@ -366,7 +366,7 @@ const Cta: React.FC<{scene: CtaScene; height: number}> = ({scene, height}) => {
   return (
     <AbsoluteFill style={{opacity, alignItems: "center"}}>
       <div style={{position: "absolute", top: Math.round(height * 0.64)}}>
-        <Chip style={{fontSize: 46, padding: "26px 52px"}}>Comment “{scene.keyword}”</Chip>
+        <Chip style={{fontSize: 46, padding: "26px 52px"}}>{scene.text ?? `Comment “${scene.keyword}”`}</Chip>
       </div>
     </AbsoluteFill>
   );
