@@ -1,0 +1,32 @@
+{
+  "fps": 30,
+  "total": 744,
+  "scenes": {
+    "problem": {
+      "from": 0,
+      "dur": 120
+    },
+    "system": {
+      "from": 120,
+      "dur": 150
+    },
+    "process": {
+      "from": 270,
+      "dur": 120
+    },
+    "builds": {
+      "from": 390,
+      "dur": 84,
+      "per": 42
+    },
+    "facts": {
+      "from": 474,
+      "dur": 150
+    },
+    "cta": {
+      "from": 624,
+      "dur": 120
+    }
+  },
+  "vo": []
+}

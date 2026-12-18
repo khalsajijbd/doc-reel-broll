@@ -1,0 +1,24 @@
+{
+  "name": "product-reel",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "retime": "node ../../scripts/retime.mjs plan.json",
+    "render": "remotion render src/index.ts ProductReel out/reel.mp4 --codec=h264 --crf=18",
+    "still": "remotion still src/index.ts ProductReel out/frame.png",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "puppeteer-core": "^24.0.0",
+    "typescript": "5.6.3"
+  }
+}

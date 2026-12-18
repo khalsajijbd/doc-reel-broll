@@ -1,0 +1,65 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "sans": "HankenGrotesk",
+    "mono": "GeistMono",
+    "ink": "#111827",
+    "ink2": "#1F2937",
+    "surface": "#F9FAFB",
+    "divider": "#E5E7EB",
+    "muted": "#6B7280",
+    "mutedOnDark": "#9CA3AF",
+    "accent": "#22C55E"
+  },
+  "hook": "What if your business had its own software?",
+  "problem": {
+    "title": "Everything in different places?",
+    "items": [{"label": "Excel sheet"}, {"label": "WhatsApp groups"}, {"label": "Paper register"}]
+  },
+  "system": {
+    "badge": "Your product · live",
+    "title": "One place. One system.",
+    "tiles": ["Clients", "Bookings", "Billing", "Reports"]
+  },
+  "process": {
+    "title": "Built around your process.",
+    "tags": ["CRM", "ERP", "App", "Website"]
+  },
+  "builds": [
+    {"tag": "Example one", "name": "Product A", "screen": "shots/a-desktop.png", "mobile": "shots/a-phone.png"},
+    {"tag": "Example two", "name": "Product B", "phones": ["shots/b1.png", "shots/b2.png", "shots/b3.png"]}
+  ],
+  "facts": {
+    "title": "Plain facts.",
+    "tiles": [
+      {"v": "From 10,000", "l": "Simple website"},
+      {"v": "2-3 weeks", "l": "Business website"},
+      {"v": "Fixed price", "l": "In writing, before work"},
+      {"v": "Source code", "l": "Yours on final payment"}
+    ]
+  },
+  "cta": {
+    "title": "See a demo first.",
+    "sub": "A working demo every week.",
+    "chipLabel": "Call or WhatsApp",
+    "phone": "+00 00000 00000",
+    "site": "example.com",
+    "footer": "City · Country"
+  },
+  "voiceover": {
+    "language": "en",
+    "model": "eleven_v3",
+    "tag": "[confident]",
+    "forbid": [],
+    "lines": [
+      {"say": "What if your business had its own software?", "scene": "problem", "must": ["business", "software"]},
+      {"say": "One place. One system.", "scene": "system"},
+      {"say": "Built around your process.", "scene": "process"},
+      {"say": "Here is what we have built.", "scene": "builds", "offset": 0.8},
+      {"say": "Fixed price, in writing. Source code is yours.", "scene": "facts"},
+      {"say": "See a demo first.", "scene": "cta"}
+    ]
+  }
+}

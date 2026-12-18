@@ -24,6 +24,22 @@ git clone https://github.com/khalsajijbd/doc-reel-broll ~/.claude/skills/doc-ree
 
 Then ask Claude: *"Make a doc-style reel from this A-roll: aroll.mp4"*.
 
+## Product reel mode
+
+A second template, `assets/template-product-reel/`, for promo reels of real products: a hook line, problem, one system, N product screens tilted in 3D, plain facts and a CTA. Everything comes from one `plan.json`.
+
+```bash
+cd assets/template-product-reel && npm install
+node ../../scripts/collect_screens.mjs screens.json public/shots     # live sites + adb phone screens
+node ../../scripts/voiceover.mjs plan.json                           # prints a credit quote, spends nothing
+node ../../scripts/voiceover.mjs plan.json --yes                     # after you approve the quote
+node ../../scripts/retime.mjs plan.json                              # scene timing from the voiceover
+npm run render                                                       # out/reel.mp4
+node ../../scripts/make_handoff_pack.mjs plan.json --out=handoff-pack  # BRIEF.md + assets zip
+```
+
+Voiceover needs `ELEVENLABS_API_KEY` and a voice id in the environment (never in the plan or git).
+
 ## Requirements
 
 - Node 18+ and `ffmpeg` / `ffprobe` on PATH
@@ -39,6 +55,11 @@ Then ask Claude: *"Make a doc-style reel from this A-roll: aroll.mp4"*.
 | `scripts/prep.mjs` | ffprobe + 16 kHz audio extraction |
 | `scripts/chunk_captions.mjs` | word timings → ≤5-word caption chunks |
 | `scripts/validate_plan.mjs` | lints `plan.json` against the style rules |
+| `assets/template-product-reel/` | product reel template (3D screens, voiceover-timed) |
+| `scripts/collect_screens.mjs` | screenshots of live sites and Android apps |
+| `scripts/voiceover.mjs` | ElevenLabs per-line voiceover, quote gate, take verification |
+| `scripts/retime.mjs` | scene timing from voiceover durations |
+| `scripts/make_handoff_pack.mjs` | BRIEF.md + screens + audio zip |
 
 ## How the template works
 

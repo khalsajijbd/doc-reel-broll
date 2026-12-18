@@ -1,9 +1,15 @@
 ---
 name: doc-reel-broll
-description: Turns a vertical talking-head A-roll (usually Hindi/Hinglish) into a finished documentary-style reel. Generates its own B-roll (images animated to short video clips), builds a Claude-app screen-record mockup (pasted script, scene grid, voiceover panel, video ready), adds one-line Inter SemiBold Hinglish captions, no music, and renders with Remotion. Use when the user has an A-roll / talking-head clip and wants B-roll, captions, a "doc style" or "documentary" reel, or an Instagram Reel / Short edit of it.
+description: Two reel modes with Remotion. (1) A-roll to documentary reel: turns a vertical talking-head A-roll (usually Hindi/Hinglish) into a doc-style reel with generated B-roll, a Claude-app mockup, one-line Inter SemiBold Hinglish captions and no music. (2) Product reel: a voiceover-led launch/promo reel that shows real product screens (live sites, phone apps) tilted in 3D, with an optional ElevenLabs voiceover, auto-retimed scenes, and a hand-off pack for other tools. Use when the user has an A-roll and wants B-roll/captions/doc style, OR wants a software/product/service promo reel from screenshots, or a zip to rebuild a reel in another tool.
 ---
 
-# doc-reel-broll — A-roll → documentary reel
+# doc-reel-broll
+
+Two modes. Pick one first:
+- **A-roll mode** (talking head clip in, doc-style reel out): everything below up to "Product reel mode".
+- **Product reel mode** (no A-roll; screens + voiceover in, promo reel out): jump to "Product reel mode" at the end.
+
+## A-roll mode
 
 Input: one vertical talking-head video (normally 1080x1920, 24 fps, Hindi/Hinglish).
 Output: `out/final.mp4`, the same voice, edited with generated B-roll, a Claude-app mockup, a CTA, and captions.
@@ -109,8 +115,66 @@ Check stills at several moments (each B-roll layout, each Claude step, the CTA) 
 - [ ] Ends with the CTA chip and a matching caption.
 - [ ] Output is 1080x1920 H.264 at the A-roll's fps.
 
+## Product reel mode
+
+For a promo reel of real products (a studio showing what it built, a SaaS launch, a service menu). Hook line on top the whole time, then: problem, one system, process, N product screens tilted in 3D, plain facts, CTA. Copy, products, brand colours and voiceover all live in one `plan.json`; scene timing is generated from the voiceover.
+
+### P0. Set up
+```
+copy assets/template-product-reel/ to <project>/ ; cd <project> ; npm install
+mkdir public/shots public/audio out
+```
+`plan.json` ships with placeholder content. Rewrite every field (hook, problem, system, process, builds, facts, cta, brand, voiceover). Delete a scene key to drop that scene. Brand: `sans` is `HankenGrotesk|Inter|DMSans`, `mono` is `GeistMono|JetBrainsMono`, colours are 6-digit hex.
+
+**Claims rule:** only put claims in `plan.json` that the user's own site or docs already state (prices, timelines, guarantees). Never invent numbers, client counts, ratings or "AI-powered".
+
+### P1. Collect screens
+Write `screens.json` (see the header of `scripts/collect_screens.mjs`), then:
+```
+npm i puppeteer-core     # already a devDependency of the template
+node <skill>/scripts/collect_screens.mjs screens.json public/shots
+```
+- Live sites: headless Chrome through puppeteer (the Chrome CLI `--screenshot` flag hangs on many pages). Cookie banners are dismissed by button text. Use `clip` to crop to the hero.
+- Phone apps: `adb` launches each app and screenshots it, status and nav bars cropped. It never taps, and refuses during a call.
+- **Look at every image.** Drop anything that shows real customer names, phone numbers or bookings (admin apps do). If an app is empty (no demo data), use its design mockups or HTML design files instead and say so in `plan.caveats`.
+- Screens that do not exist yet: ask the user for design art, or build simple HTML screens and capture them the same way. Do not draw fake UI.
+- Per product use `screen` (desktop, 16:10) and optionally `mobile`, or `phones` (up to 3).
+
+### P2. Voiceover (optional, costs credits)
+```
+ELEVENLABS_API_KEY=... VOICE_ID=... node <skill>/scripts/voiceover.mjs plan.json        # prints the quote, spends nothing
+```
+Show the user the characters, the worst case and the balance, and get a yes. Only then add `--yes`. It speaks one line at a time (long blocks drift into the wrong language), checks each take with speech-to-text (`forbid` words, `must` regexes), trims silence, and writes `public/audio/L<n>.wav` + `lines.json`. Redo only changed lines with `--only=3,5`. Keys live in env or an untracked file, never in `plan.json` or git. Let the user pick the voice (preview URLs from the ElevenLabs voice library are free); a flat, slow voice is the most common complaint, so offer an energetic ad voice. Hindi/Punjabi/Hinglish scripts: write the spoken line in native script, keep on-screen text in Roman.
+
+### P3. Retime, preview, render
+```
+node <skill>/scripts/retime.mjs plan.json      # scene lengths + voiceover start frames -> src/timing.json
+npx tsc --noEmit
+npx remotion still src/index.ts ProductReel out/frame.png --frame=300
+npm run render                                  # out/reel.mp4
+```
+Re-run `retime` after any voiceover change. Check stills of each scene (and one steady frame per product, not a mid-slide frame) before the full render. A voiceover that is longer than its scene stretches the scene; the 3D scene uses 1.4 s per product by default.
+
+### P4. Hand-off pack (optional)
+```
+node <skill>/scripts/make_handoff_pack.mjs plan.json --ref=out/reel.mp4 --out=handoff-pack
+```
+Writes `BRIEF.md` (timeline, products table, voiceover text, brand, rules), copies the screens and voiceover, adds the reference reel, and zips it. Tell the user that other tools tend to redraw UI: the brief says to use screens as given.
+
+### Product reel QA
+- [ ] Every claim is stated on the user's own site/docs.
+- [ ] No real customer data in any screen; design-art screens are flagged in `plan.caveats`.
+- [ ] Voiceover quote approved before `--yes`; takes verified, not only transcribed.
+- [ ] Stills checked per scene; content stays within 14-65% of the height (Reels UI).
+- [ ] No music. Final file is 1080x1920 H.264.
+
 ## Files
 - `assets/template/`: Remotion project (`src/YTDoc.tsx`, `src/index.ts`, `plan.example.json`, `package.json`).
 - `scripts/prep.mjs`: ffprobe + audio extraction.
 - `scripts/chunk_captions.mjs`: word timings → caption chunks.
 - `scripts/validate_plan.mjs`: lints `plan.json` against the style rules.
+- `assets/template-product-reel/`: product reel Remotion project (`src/ProductReel.tsx`, `plan.json`, `src/timing.json`).
+- `scripts/collect_screens.mjs`: live-site and Android screenshots.
+- `scripts/voiceover.mjs`: ElevenLabs per-line voiceover with a quote gate and verification.
+- `scripts/retime.mjs`: scene timing from the voiceover.
+- `scripts/make_handoff_pack.mjs`: BRIEF.md + assets zip for other tools.
